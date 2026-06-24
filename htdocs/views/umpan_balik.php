@@ -1,11 +1,9 @@
 <?php
-// Cek apakah user sudah login (asumsi admin, karena lihat semua laporan)
-if(!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
-    header("Location: ../login.php");
-    exit();
-}
+include_once __DIR__ . '/../helpers/auth.php';
+include_once __DIR__ . '/../helpers/status_badge.php';
+include_once __DIR__ . '/../helpers/photo_modal.php';
+require_student_auth('../login.php');
 
-// Koneksi database
 include '../config/koneksi.php';
 
 // Query untuk mengambil semua laporan (tanpa filter NIS) + nama siswa
@@ -56,12 +54,7 @@ $result = $conn->query($query);
                                         <small class="text-muted">
                                             <i class="bi bi-building"></i> <?= htmlspecialchars($row['prasarana'] ?? '-') ?> - <?= htmlspecialchars($row['jenis_sarana'] ?? '-') ?>
                                             &nbsp;|&nbsp;
-                                            <?php
-                                               $statusBadge = 'secondary';
-                                                if ($row['status'] == 'Selesai') $statusBadge = 'success';
-                                                elseif ($row['status'] == 'Proses') $statusBadge = 'warning';
-                                            ?>
-                                            <span class="badge bg-<?= $statusBadge ?>"><?= $row['status'] ?></span>
+                                            <?= render_status_badge($row['status'], false) ?>
                                         </small>
                                     </td>
                                     <td class="text-center">
@@ -93,28 +86,11 @@ $result = $conn->query($query);
                                     </td>
                                 </tr>
 
-                                <!-- MODAL FOTO (sama seperti sebelumnya) -->
-                                <div class="modal fade" id="fotoModal<?= $row['id_aspirasi'] ?>" tabindex="-1">
-                                    <div class="modal-dialog modal-lg">
-                                        <div class="modal-content">
-                                            <div class="modal-header bg-info text-white">
-                                                <h5 class="modal-title"><i class="bi bi-image-fill"></i> Foto Pendukung</h5>
-                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                                            </div>
-                                            <div class="modal-body text-center">
-                                                <img src="../uploads/<?= htmlspecialchars($row['foto']) ?>" class="img-fluid rounded" style="max-height: 500px;">
-                                                <div class="mt-3">
-                                                    <a href="../uploads/<?= htmlspecialchars($row['foto']) ?>" class="btn btn-primary" target="_blank">
-                                                        <i class="bi bi-box-arrow-up-right"></i> Buka di Tab Baru
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <!-- MODAL FOTO -->
+                                <?php render_photo_modal(
+                                    'fotoModal' . $row['id_aspirasi'],
+                                    '../uploads/' . htmlspecialchars($row['foto'])
+                                ); ?>
 
                                 <!-- MODAL DETAIL UMPAN BALIK -->
                                 <div class="modal fade" id="feedbackModal<?= $row['id_aspirasi'] ?>" tabindex="-1">

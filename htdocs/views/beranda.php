@@ -1,21 +1,6 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 include '../cek_auth.php';  
 include '../config/koneksi.php';
-
-// Cek apakah sudah login
-if(!isset($_SESSION['status']) || $_SESSION['status'] !== "login") {
-    header("Location: ../login.php");
-    exit();
-}
-
-// Cek apakah NIS ada
-if(!isset($_SESSION['nis'])) {
-    header("Location: ../login.php");
-    exit();
-}
 
 // Ambil data siswa yang sedang login
 $nis = $_SESSION['nis'];

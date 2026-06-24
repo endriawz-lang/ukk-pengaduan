@@ -1,49 +1,26 @@
 <?php
 include '../config/session_config.php';
 include '../config/koneksi.php';
+include __DIR__ . '/../helpers/login.php';
 
 session_unset();
 session_destroy();
 session_start();
 
-if(isset($_POST['login_admin'])){
-    $username = mysqli_real_escape_string($conn, $_POST['username']);
-    $password = mysqli_real_escape_string($conn, $_POST['password']);
-    // Validasi kosong
-    if(empty($username) || empty($password)){
-        header("Location: login_admin.php?error=3"); // input kosong
-        exit();
-    }
+if (isset($_POST['login_admin'])) {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
 
-    // Cek username 
-    $query = mysqli_query($conn, "SELECT * FROM admin WHERE username='$username'");
-    if(!$query){
-        die("Query Error: " . mysqli_error($conn)); 
-    }
+    // Admin uses plain password comparison (no hashing)
+    $data = process_login($conn, 'admin', 'username', $username, $password, 'login_admin.php', false);
 
-    $cek = mysqli_num_rows($query);
-    if($cek > 0){
+    // Set session on success
+    $_SESSION['status'] = "login";
+    $_SESSION['admin_username'] = $data['username'];
+    $_SESSION['admin_role'] = true;
 
-        $data = mysqli_fetch_assoc($query);
-        // Cek password
-        if($data['password'] == $password){
-
-            $_SESSION['status'] = "login";
-            $_SESSION['admin_username'] = $data['username'];
-            $_SESSION['admin_role'] = true;
-
-            header("Location: index.php");
-            exit;
-        } else {
-            //  Password salah
-            header("Location: login_admin.php?error=2");
-            exit;
-        }
-    } else {
-        // Username tidak ditemukan
-        header("Location: login_admin.php?error=1");
-        exit;
-    }
+    header("Location: index.php");
+    exit();
 } else {
     header("Location: login_admin.php");
     exit();

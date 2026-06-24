@@ -1,12 +1,9 @@
 <?php
-// Koneksi database
+include_once __DIR__ . '/../helpers/auth.php';
+include_once __DIR__ . '/../helpers/status_badge.php';
+include_once __DIR__ . '/../helpers/photo_modal.php';
 include '../config/koneksi.php';
-
-// Cek apakah siswa sudah login
-if (!isset($_SESSION['nis'])) {
-    header("Location: login.php");
-    exit();
-}
+require_student_auth('../login.php');
 
 $nis = $_SESSION['nis'];
 
@@ -100,18 +97,8 @@ border-left: 4px solid #065084;
                             <!-- Status Badge -->
                             <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
                                 <?php
-                                $status_class = '';
-                                $status_icon = '';
-                                if ($data['status'] == 'Selesai') {
-                                    $status_class = 'bg-success';
-                                    $status_icon = 'bi-check-circle-fill';
-                                } elseif ($data['status'] == 'Proses') {
-                                    $status_class = 'bg-warning';
-                                    $status_icon = 'bi-arrow-repeat';
-                                } else {
-                                    $status_class = 'bg-secondary';
-                                    $status_icon = 'bi-clock-fill';
-                                }
+                                $status_class = get_status_badge_class($data['status']);
+                                $status_icon = get_status_icon_class($data['status']);
                                 ?>
                                 <span class="badge <?= $status_class ?> status-badge">
                                     <i class="bi <?= $status_icon ?>"></i> <?= $data['status'] ?>
@@ -256,40 +243,14 @@ border-left: 4px solid #065084;
                 </div>
 
                 <!-- Modal Foto -->
-                <div class="modal fade" id="fotoModal<?= $data['id_aspirasi']; ?>" tabindex="-1">
-                    <div class="modal-dialog modal-lg">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title">
-                                    <i class="bi bi-image-fill"></i> Foto Pendukung Laporan
-                                </h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                            </div>
-                            <div class="modal-body text-center">
-                                <?php if (!empty($data['foto'])): ?>
-                                    <img src="../uploads/<?= htmlspecialchars($data['foto']) ?>" 
-                                         class="img-fluid rounded" 
-                                         alt="Foto Laporan"
-                                         style="max-height: 500px;">
-                                    <div class="mt-3">
-                                        <a href="../uploads/<?= htmlspecialchars($data['foto']) ?>" 
-                                           class="btn btn-primary" 
-                                           target="_blank">
-                                            <i class="bi bi-box-arrow-up-right"></i> Buka di Tab Baru
-                                        </a>
-                                    </div>
-                                <?php else: ?>
-                                    <p class="text-muted">
-                                        <i class="bi bi-camera-slash"></i> Tidak ada foto pendukung
-                                    </p>
-                                <?php endif; ?>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php if (!empty($data['foto'])): ?>
+                    <?php render_photo_modal(
+                        'fotoModal' . $data['id_aspirasi'],
+                        '../uploads/' . htmlspecialchars($data['foto']),
+                        'bg-info',
+                        'Foto Pendukung Laporan'
+                    ); ?>
+                <?php endif; ?>
 
             <?php endwhile; ?>
         <?php else: ?>

@@ -1,5 +1,6 @@
 <?php
 include '../config/koneksi.php';
+include_once __DIR__ . '/../../helpers/status_badge.php';
 
 // ============================================================
 // Fungsi helper untuk URL foto
@@ -270,13 +271,7 @@ if($data['kategori_laporan'] == 'Pengadaan'){
                             </td> <!-- <td><?= htmlspecialchars($data['jenis_sarana'] ?? '-') ?></td> -->
                             <td><?= htmlspecialchars($data['tanggal_aspirasi']) ?></td>
                             <td id="status-<?= $data['id_aspirasi']; ?>">
-                                <?php
-                                $status_class = '';
-                                if($data['status'] == 'Selesai') $status_class = 'badge bg-success';
-                                elseif($data['status'] == 'Proses') $status_class = 'badge bg-warning';
-                                else $status_class = 'badge bg-secondary';
-                                echo "<span class='$status_class'>" . htmlspecialchars($data['status']) . "</span>";
-                                ?>
+                                <?= render_status_badge($data['status'], false) ?>
                             </td>
                             <td>
                                 <?php if(!empty($data['feedback'])): ?>

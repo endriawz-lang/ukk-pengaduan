@@ -1,20 +1,8 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+include_once __DIR__ . '/../helpers/auth.php';
+include_once __DIR__ . '/../helpers/status_badge.php';
 include '../config/koneksi.php';
-if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
-    header("Location: ../login.php");
-    exit();
-}
-
-error_reporting(E_ALL);
-ini_set('display_errors', 1); // Bisa dihapus setelah debugging selesai
-
-// Cegah akses jika belum login
-if (!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
-    header("Location: ../login.php");
-    exit();
-}
+require_student_auth('../login.php');
 
 $nis = $_SESSION['nis'];
 $nama = $_SESSION['nama'];
@@ -170,14 +158,7 @@ if (!$historiResult) {
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="fw-bold">Status</label>
-                                                <?php 
-                                                            $statusBadge = 'secondary';
-                                                            if ($row['status'] == 'Selesai') $statusBadge = 'success';
-                                                            elseif ($row['status'] == 'Proses') $statusBadge = 'warning';
-                                                        ?>
-                                                <p><span
-                                                        class="badge bg-<?= $statusBadge ?>"><?= $row['status'] ?></span>
-                                                </p>
+                                                <p><?= render_status_badge($row['status'], false) ?></p>
                                             </div>
                                         </div>
                                         <div class="mb-3">
