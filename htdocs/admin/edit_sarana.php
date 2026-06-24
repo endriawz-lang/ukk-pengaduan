@@ -13,7 +13,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     // Ambil id_kategori_prasarana dari database untuk redirect
     $sqlGetKategori = "SELECT id_kategori_prasarana FROM sarana WHERE id_sarana = $id_sarana";
     $result = mysqli_query($conn, $sqlGetKategori);
+    if (!$result) {
+        error_log("Query error (edit_sarana get kategori): " . mysqli_error($conn));
+        $_SESSION['error'] = 'Gagal mengambil data sarana';
+        header("Location: index.php?page=sarana_kelas");
+        exit;
+    }
     $data = mysqli_fetch_assoc($result);
+    if (!$data) {
+        $_SESSION['error'] = 'Data sarana tidak ditemukan';
+        header("Location: index.php?page=sarana_kelas");
+        exit;
+    }
     $id_kategori = $data['id_kategori_prasarana'];
     
     // Validasi
@@ -29,10 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     jumlah_rusak_berat = $jumlah_berat
     WHERE id_sarana = $id_sarana";
     
-if (!$sql) {
-    die("Query gagal dibuat");
-}
-
     if (mysqli_query($conn, $sql)) {
         $_SESSION['success'] = 'Sarana berhasil diupdate';
     } else {

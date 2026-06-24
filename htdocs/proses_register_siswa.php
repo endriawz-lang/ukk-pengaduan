@@ -25,6 +25,11 @@ if(isset($_POST['register'])){
     
     // cek NIS
     $check_nis = mysqli_query($conn, "SELECT * FROM siswa WHERE nis='$nis'");
+    if(!$check_nis){
+        error_log("Query error (check NIS): " . mysqli_error($conn));
+        header("Location: register.php?error=4");
+        exit();
+    }
     if(mysqli_num_rows($check_nis) > 0){
         header("Location: register.php?error=1");
         exit();
@@ -32,6 +37,11 @@ if(isset($_POST['register'])){
     
     // cek username
     $check_user = mysqli_query($conn, "SELECT * FROM siswa WHERE username='$username'");
+    if(!$check_user){
+        error_log("Query error (check username): " . mysqli_error($conn));
+        header("Location: register.php?error=4");
+        exit();
+    }
     if(mysqli_num_rows($check_user) > 0){
         header("Location: register.php?error=5");
         exit();

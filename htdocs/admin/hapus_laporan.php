@@ -18,10 +18,7 @@ if(isset($_POST['hapus'])){
     }
 } else {
     // Jika akses langsung tanpa submit
-    header("Location: data_laporan.php");
+    header("Location: index.php?page=laporan");
     exit();
 }
-
-var_dump($_POST);
-exit();
 ?>

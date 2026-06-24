@@ -1,9 +1,9 @@
 <?php
 session_start();
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-include __DIR__ . '/config/koneksi.php';// cek apakah tombol login ditekan
+include __DIR__ . '/config/koneksi.php';
+
+// cek apakah tombol login ditekan
 if(isset($_POST['login_siswa'])){
     
     // ambil input

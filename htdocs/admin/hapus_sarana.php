@@ -9,7 +9,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus'])) {
     // Ambil id_kategori_prasarana untuk redirect
     $sqlGetKategori = "SELECT id_kategori_prasarana FROM sarana WHERE id_sarana = $id_sarana";
     $result = mysqli_query($conn, $sqlGetKategori);
+    if (!$result) {
+        error_log("Query error (hapus_sarana get kategori): " . mysqli_error($conn));
+        $_SESSION['error'] = 'Gagal mengambil data sarana';
+        header("Location: index.php?page=sarana_kelas");
+        exit;
+    }
     $data = mysqli_fetch_assoc($result);
+    if (!$data) {
+        $_SESSION['error'] = 'Data sarana tidak ditemukan';
+        header("Location: index.php?page=sarana_kelas");
+        exit;
+    }
     $id_kategori = $data['id_kategori_prasarana'];
     
     // Hapus data

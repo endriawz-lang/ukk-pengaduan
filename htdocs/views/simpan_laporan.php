@@ -1,7 +1,6 @@
 <?php
 session_start();
 include '../config/koneksi.php';
-if ($conn->connect_error) die("Koneksi gagal");
 
 $nis = $_POST['nis'] ?? '';
 $isi_aspirasi = trim($_POST['isi_aspirasi'] ?? '');
@@ -11,7 +10,7 @@ $id_kategori_prasarana = $_POST['id_kategori_prasarana'] ?? 0;
 $id_sarana = $_POST['id_sarana'] ?? null;
 $sarana_text = trim($_POST['sarana_text'] ?? '');
 $status = 'Menunggu';
-$klasifikasi = $_POST['klasifikasi'];
+$klasifikasi = $_POST['klasifikasi'] ?? 0;
 
 
 
@@ -69,6 +68,11 @@ if ($foto_nama) {
 VALUES (?,?,?,?,?,?,?,?)";
 
 $stmt = $conn->prepare($query);
+if (!$stmt) {
+    error_log("Prepare failed: " . $conn->error);
+    header("Location: form_pengaduan.php?status=db_error");
+    exit();
+}
 $stmt->bind_param("ssssiiis", 
     $nis, 
     $isi_aspirasi, 
@@ -85,6 +89,11 @@ $query = "INSERT INTO aspirasi
 VALUES (?,?,?,?,?,?,?)";
 
 $stmt = $conn->prepare($query);
+if (!$stmt) {
+    error_log("Prepare failed: " . $conn->error);
+    header("Location: form_pengaduan.php?status=db_error");
+    exit();
+}
 $stmt->bind_param("ssssiii", 
     $nis, 
     $isi_aspirasi, 
@@ -124,23 +133,26 @@ if ($stmt->execute()) {
 
         if (!empty($update)) {
             $stmtUpdate = $conn->prepare($update);
-            $stmtUpdate->bind_param("i", $id_sarana);
-            $stmtUpdate->execute();
-            $stmtUpdate->close();
+            if ($stmtUpdate) {
+                $stmtUpdate->bind_param("i", $id_sarana);
+                if (!$stmtUpdate->execute()) {
+                    error_log("Update sarana failed: " . $stmtUpdate->error);
+                }
+                $stmtUpdate->close();
+            } else {
+                error_log("Prepare update sarana failed: " . $conn->error);
+            }
         }
     }
 
     // KEHILANGAN (3) -> gak diapa-apain
 
     header("Location: beranda.php?page=buat_laporan&status=success");
+    exit();
 } else {
-    header("Location: form_pengaduan.php?status=db_error&msg=" . urlencode($stmt->error));
-}
-
-$stmt = $conn->prepare($query);
-
-if (!$stmt) {
-    die("Prepare failed: " . $conn->error);
+    error_log("Insert aspirasi failed: " . $stmt->error);
+    header("Location: form_pengaduan.php?status=db_error");
+    exit();
 }
 
 $stmt->close();

@@ -2,10 +2,11 @@
 session_start();
 require_once('../config/koneksi.php');
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-echo "MASUK INDEX<br>";
+// Auth check
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['admin_role'])) {
+    header("Location: login_admin.php");
+    exit();
+}
 ?>
 
 
@@ -95,7 +96,7 @@ echo "MASUK INDEX<br>";
                 </div>
                 <div class="sb-sidenav-footer">
                     <div class="small">Logged in as:</div>
-                    <?php echo $_SESSION['admin_username']; ?>
+                    <?php echo htmlspecialchars($_SESSION['admin_username'] ?? 'Admin'); ?>
                 </div>
             </nav>
         </div>
@@ -192,12 +193,10 @@ echo "MASUK INDEX<br>";
     });
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+    <script src="assets/demo/chart-bar-demo.js"></script>
     <script>
-    < script src = "assets/demo/chart-bar-demo.js" >
-    </script>
-
     document.querySelector('#navbarDropdown').addEventListener('click', function() {
-    console.log('CLICKED');
+        console.log('CLICKED');
     });
     </script>
     <script src="../js/datatables-simple-demo.js"></script>

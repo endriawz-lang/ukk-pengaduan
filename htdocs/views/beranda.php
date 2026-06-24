@@ -1,7 +1,4 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 include '../cek_auth.php';  
 include '../config/koneksi.php';
 
@@ -21,7 +18,17 @@ if(!isset($_SESSION['nis'])) {
 $nis = $_SESSION['nis'];
 $query_siswa = "SELECT nis, nama, kelas, username, password FROM siswa WHERE nis = '$nis'";
 $result_siswa = mysqli_query($conn, $query_siswa);
+if (!$result_siswa) {
+    error_log("Query error (beranda get siswa): " . mysqli_error($conn));
+    header("Location: ../login.php");
+    exit();
+}
 $data_siswa = mysqli_fetch_assoc($result_siswa);
+if (!$data_siswa) {
+    error_log("Data siswa not found for NIS: " . $nis);
+    header("Location: ../login.php");
+    exit();
+}
 ?>
 
 <!DOCTYPE html>
