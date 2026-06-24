@@ -24,9 +24,19 @@ $query_prasarana = "SELECT DISTINCT k.id_kategori_prasarana, k.kategori
                     INNER JOIN sarana s ON k.id_kategori_prasarana = s.id_kategori_prasarana 
                     ORDER BY k.kategori";
 $result_prasarana = $conn->query($query_prasarana);
+if (!$result_prasarana) {
+    error_log("Query error (form prasarana): " . $conn->error);
+    echo '<div class="alert alert-danger">Gagal memuat data prasarana.</div>';
+    return;
+}
 
 $query_sarana = "SELECT id_sarana, id_kategori_prasarana, prasarana, jenis_sarana FROM sarana ORDER BY id_kategori_prasarana, jenis_sarana";
 $result_sarana = $conn->query($query_sarana);
+if (!$result_sarana) {
+    error_log("Query error (form sarana): " . $conn->error);
+    echo '<div class="alert alert-danger">Gagal memuat data sarana.</div>';
+    return;
+}
 $sarana_by_prasarana = [];
 while ($row = $result_sarana->fetch_assoc()) {
     $sarana_by_prasarana[$row['id_kategori_prasarana']][] = $row;

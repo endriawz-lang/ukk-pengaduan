@@ -11,7 +11,9 @@ JOIN kategori_prasarana kp
 ON a.id_kategori_prasarana = kp.id_kategori_prasarana";
 
 $query = mysqli_query($conn, $sql);
-
+if (!$query) {
+    error_log("Query error (admin dashboard): " . mysqli_error($conn));
+}
 
 /* =========================================================
    BAR CHART (Kategori Laporan)
@@ -226,7 +228,7 @@ while ($row = mysqli_fetch_assoc($pie_query)) {
                 </thead>
 
                 <tbody>
-                    <?php $no = 1; while ($data = mysqli_fetch_assoc($query)) { ?>
+                    <?php $no = 1; while ($query && $data = mysqli_fetch_assoc($query)) { ?>
                     <tr>
                         <td><?= $no++; ?></td>
                         <td><?= $data['nis']; ?></td>

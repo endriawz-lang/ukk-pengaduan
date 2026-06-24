@@ -2,10 +2,13 @@
 include '../config/koneksi.php';
 
 if(isset($_POST['edit'])){  
-    $id = $_POST['id'];
-    $kategori = $_POST['kategori'];
-    $status = $_GET['status'];
+    $id = intval($_POST['id'] ?? 0);
+    $kategori = mysqli_real_escape_string($conn, $_POST['kategori'] ?? '');
 
+    if ($id <= 0 || empty($kategori)) {
+        header("Location: index.php?page=prasarana&status=edit_gagal");
+        exit();
+    }
 
     $update = mysqli_query($conn, "UPDATE kategori_prasarana 
         SET kategori='$kategori'

@@ -24,6 +24,11 @@ LEFT JOIN sarana ON aspirasi.id_sarana = sarana.id_sarana
 ORDER BY aspirasi.tanggal_aspirasi DESC";
 
 $result = $conn->query($query);
+if (!$result) {
+    error_log("Query error (umpan_balik): " . $conn->error);
+    echo '<div class="alert alert-danger">Gagal memuat data umpan balik.</div>';
+    return;
+}
 ?>
 
 <div class="container-fluid">

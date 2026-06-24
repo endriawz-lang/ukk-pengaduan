@@ -1,17 +1,6 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 include '../config/koneksi.php';
 if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
-    header("Location: ../login.php");
-    exit();
-}
-
-error_reporting(E_ALL);
-ini_set('display_errors', 1); // Bisa dihapus setelah debugging selesai
-
-// Cegah akses jika belum login
-if (!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
     header("Location: ../login.php");
     exit();
 }
@@ -22,8 +11,11 @@ $nama = $_SESSION['nama'];
 // Hitung jumlah laporan berdasarkan status
 $queryStatus = "SELECT status, COUNT(*) as total FROM aspirasi WHERE nis = '$nis' GROUP BY status";
 $statusResult = mysqli_query($conn, $queryStatus);
+if (!$statusResult) {
+    error_log("Query error (dashboard status count): " . mysqli_error($conn));
+}
 $counts = ['menunggu'=>0, 'proses'=>0, 'selesai'=>0];
-while($row = mysqli_fetch_assoc($statusResult)){
+while($statusResult && $row = mysqli_fetch_assoc($statusResult)){
     if($row['status'] == 'Menunggu') $counts['menunggu'] = $row['total'];
     elseif($row['status'] == 'Proses') $counts['proses'] = $row['total'];
     elseif($row['status'] == 'Selesai') $counts['selesai'] = $row['total'];
