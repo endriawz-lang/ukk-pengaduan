@@ -1,8 +1,9 @@
 <?php
 session_start();
+include_once __DIR__ . '/helpers/auth.php';
 
 // Jika sudah login, redirect ke beranda
-if(isset($_SESSION['status']) && isset($_SESSION['nis'])) {
+if (is_student_logged_in()) {
     header("Location: views/beranda.php");
     exit;
 }
@@ -100,18 +101,7 @@ if(isset($_SESSION['status']) && isset($_SESSION['nis'])) {
             </main>
         </div>
         <div id="layoutAuthentication_footer">
-            <footer class="py-3 bg-light mt-auto">
-                <div class="container-fluid px-4">
-                    <div class="d-flex align-items-center justify-content-between small">
-                        <div class="text-muted">Copyright &copy; Apsara 2026</div>
-                        <div>
-                            <a href="#">Privacy Policy</a>
-                            &middot;
-                            <a href="#">Terms &amp; Conditions</a>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+            <?php include __DIR__ . '/helpers/footer.php'; ?>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
