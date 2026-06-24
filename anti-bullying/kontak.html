@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hubungi Kami - Stop Bullying</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">&#9829;</div>
+        StopBullying
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+        <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+        <li><a href="cerita.html" class="nav-link">Cerita</a></li>
+        <li><a href="bantuan.html" class="nav-link">Bantuan</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+        <li class="nav-cta"><a href="kontak.html" class="btn btn-primary active">Hubungi Kami</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span>/</span>
+      <span>Hubungi Kami</span>
+    </div>
+    <h1>Hubungi Kami</h1>
+    <p>Kami siap mendengarkan dan membantu kamu. Jangan ragu untuk menghubungi kami.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid fade-in">
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Informasi Kontak</h3>
+          <p>Pilih cara yang paling nyaman bagi kamu untuk menghubungi kami. Semua pesan dijamin kerahasiaannya.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128205;</div>
+            <div class="contact-detail-text">
+              <h4>Alamat</h4>
+              <p>Jl. Pendidikan No. 123<br>Jakarta Selatan 12345</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128222;</div>
+            <div class="contact-detail-text">
+              <h4>Telepon</h4>
+              <p>+62 21 1234 5678<br>Hotline: 119</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128231;</div>
+            <div class="contact-detail-text">
+              <h4>Email</h4>
+              <p>info@stopbullying.id<br>bantuan@stopbullying.id</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">&#128336;</div>
+            <div class="contact-detail-text">
+              <h4>Jam Operasional</h4>
+              <p>Senin - Jumat: 08:00 - 17:00<br>Hotline: 24 jam</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+          <h3>Kirim Pesan</h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" placeholder="Nama kamu" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="email@contoh.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subjek">Subjek</label>
+              <select id="subjek" name="subjek" required>
+                <option value="" disabled selected>Pilih subjek</option>
+                <option value="laporan">Laporan Bullying</option>
+                <option value="konsultasi">Konsultasi</option>
+                <option value="informasi">Permintaan Informasi</option>
+                <option value="cerita">Berbagi Cerita</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" placeholder="Tulis pesan kamu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <div class="brand-icon" style="width:32px;height:32px;font-size:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;">&#9829;</div>
+            StopBullying
+          </div>
+          <p class="footer-desc">Website edukasi anti bullying yang bertujuan untuk meningkatkan kesadaran dan memberikan dukungan bagi korban perundungan.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">&#119315;</a>
+            <a href="#" aria-label="Twitter">&#120143;</a>
+            <a href="#" aria-label="Instagram">&#120138;</a>
+            <a href="#" aria-label="YouTube">&#120152;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="cerita.html">Cerita</a>
+        </div>
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <a href="bantuan.html">Pusat Bantuan</a>
+          <a href="faq.html">FAQ</a>
+          <a href="kontak.html">Hubungi Kami</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <a href="mailto:info@stopbullying.id">info@stopbullying.id</a>
+          <a href="tel:119">Hotline: 119</a>
+          <a href="#">Jakarta, Indonesia</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 StopBullying. Semua hak dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

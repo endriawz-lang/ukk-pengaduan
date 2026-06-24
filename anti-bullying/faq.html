@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Stop Bullying</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">&#9829;</div>
+        StopBullying
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+        <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+        <li><a href="cerita.html" class="nav-link">Cerita</a></li>
+        <li><a href="bantuan.html" class="nav-link">Bantuan</a></li>
+        <li><a href="faq.html" class="nav-link active">FAQ</a></li>
+        <li class="nav-cta"><a href="kontak.html" class="btn btn-primary">Hubungi Kami</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span>/</span>
+      <span>FAQ</span>
+    </div>
+    <h1>Pertanyaan Umum</h1>
+    <p>Temukan jawaban atas pertanyaan yang sering ditanyakan tentang bullying.</p>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section">
+    <div class="container">
+      <div class="faq-list">
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apa itu bullying?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Bullying atau perundungan adalah perilaku agresif yang dilakukan secara berulang oleh seseorang atau kelompok terhadap orang lain yang lebih lemah. Bullying bisa berupa fisik, verbal, sosial, maupun melalui media digital (cyberbullying).
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara mengenali tanda-tanda anak yang di-bully?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Beberapa tanda yang perlu diwaspadai: perubahan perilaku mendadak, enggan pergi ke sekolah, prestasi menurun, sering kehilangan barang, luka fisik yang tidak bisa dijelaskan, menarik diri dari pergaulan, dan perubahan pola makan atau tidur.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apa yang harus dilakukan jika anak saya menjadi korban bullying?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Dengarkan cerita anak dengan penuh perhatian tanpa menyalahkan. Dokumentasikan kejadian bullying. Hubungi pihak sekolah dan minta pertemuan dengan guru atau kepala sekolah. Jika perlu, konsultasikan dengan psikolog anak. Pastikan anak merasa didukung dan tidak sendirian.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah cyberbullying sama berbahayanya dengan bullying fisik?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Ya, cyberbullying bisa sama atau bahkan lebih berbahaya karena terjadi 24/7, sulit untuk dihindari, bisa dilihat oleh banyak orang, dan bukti digital sulit dihapus sepenuhnya. Dampak psikologisnya bisa sangat serius termasuk kecemasan, depresi, dan dalam kasus ekstrem, pikiran untuk bunuh diri.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara mencegah bullying di sekolah?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Pencegahan bullying membutuhkan pendekatan menyeluruh: membuat kebijakan anti-bullying yang jelas, mengedukasi seluruh warga sekolah, melatih guru untuk mengenali dan menangani bullying, menciptakan budaya saling menghormati, dan melibatkan orang tua secara aktif.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apa yang bisa dilakukan saksi bullying?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Saksi bullying memiliki peran penting. Yang bisa dilakukan: laporkan kejadian kepada guru atau orang dewasa yang dipercaya, dukung korban secara langsung jika situasi aman, jangan ikut-ikutan atau menertawakan, dan ajak teman-teman lain untuk bersama-sama menolak bullying.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah bullying memiliki konsekuensi hukum?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Ya, di Indonesia bullying bisa memiliki konsekuensi hukum. UU Perlindungan Anak No. 35 Tahun 2014 memberikan perlindungan terhadap kekerasan pada anak. Pelaku bisa dikenakan sanksi sesuai hukum yang berlaku, terutama jika bullying menyebabkan cedera fisik atau trauma psikologis yang serius.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara melaporkan kasus bullying?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Kamu bisa melaporkan kasus bullying melalui beberapa cara: lapor ke guru BK atau kepala sekolah, hubungi hotline anak di 119 atau 1500 771, laporkan ke KPAI, atau hubungi kami melalui halaman kontak. Pastikan untuk menyimpan bukti-bukti yang ada.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah pelaku bullying juga perlu mendapat bantuan?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Ya, pelaku bullying juga membutuhkan bantuan. Seringkali, perilaku bullying muncul karena masalah di rumah, kurangnya keterampilan sosial, atau pengalaman buruk yang pernah dialami. Konseling dan pembinaan yang tepat bisa membantu pelaku mengubah perilaku mereka.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara membangun kepercayaan diri anak agar tidak mudah di-bully?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Bangun komunikasi yang terbuka dengan anak, hargai pendapatnya, dukung minat dan bakatnya, ajarkan keterampilan sosial dan asertivitas, berikan contoh perilaku yang baik, dan ciptakan lingkungan rumah yang penuh kasih sayang dan rasa aman.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container fade-in">
+      <h2>Masih Punya Pertanyaan?</h2>
+      <p>Jangan ragu untuk menghubungi kami. Kami siap membantu menjawab pertanyaanmu.</p>
+      <div class="cta-buttons">
+        <a href="kontak.html" class="btn btn-white btn-lg">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <div class="brand-icon" style="width:32px;height:32px;font-size:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;">&#9829;</div>
+            StopBullying
+          </div>
+          <p class="footer-desc">Website edukasi anti bullying yang bertujuan untuk meningkatkan kesadaran dan memberikan dukungan bagi korban perundungan.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">&#119315;</a>
+            <a href="#" aria-label="Twitter">&#120143;</a>
+            <a href="#" aria-label="Instagram">&#120138;</a>
+            <a href="#" aria-label="YouTube">&#120152;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="cerita.html">Cerita</a>
+        </div>
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <a href="bantuan.html">Pusat Bantuan</a>
+          <a href="faq.html">FAQ</a>
+          <a href="kontak.html">Hubungi Kami</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <a href="mailto:info@stopbullying.id">info@stopbullying.id</a>
+          <a href="tel:119">Hotline: 119</a>
+          <a href="#">Jakarta, Indonesia</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 StopBullying. Semua hak dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
