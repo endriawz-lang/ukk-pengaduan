@@ -1,21 +1,32 @@
 <?php
+include '../config/session_config.php';
 include '../config/koneksi.php';
+
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['admin_role'])) {
+    header("Location: login_admin.php");
+    exit();
+}
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $id_aspirasi = intval($_POST['id_aspirasi']);
-    $feedback = mysqli_real_escape_string($conn, $_POST['feedback']);
+    $feedback = $_POST['feedback'] ?? '';
 
-    $query = "UPDATE aspirasi 
-              SET feedback='$feedback', status='Proses' 
-              WHERE id_aspirasi=$id_aspirasi";
+    if (empty($feedback)) {
+        header("Location: ../admin/index.php?page=laporan&status=feedback_gagal");
+        exit;
+    }
 
+    $stmt = $conn->prepare("UPDATE aspirasi SET feedback = ?, status = 'Proses' WHERE id_aspirasi = ?");
+    $stmt->bind_param("si", $feedback, $id_aspirasi);
 
-    if (mysqli_query($conn, $query)) {
+    if ($stmt->execute()) {
         header("Location: ../admin/index.php?page=laporan&status=feedback_sukses");
         exit;
     } else {
-        echo "ERROR: " . mysqli_error($conn); // biar keliatan errornya
+        header("Location: ../admin/index.php?page=laporan&status=feedback_gagal");
+        exit;
     }
+    $stmt->close();
 }
 ?>

@@ -11,7 +11,7 @@ if (!isset($_SESSION['nis'])) {
 $nis = $_SESSION['nis'];
 
 // Query untuk mengambil data laporan siswa
-$query = "SELECT 
+$stmt = $conn->prepare("SELECT 
     aspirasi.id_aspirasi,
     aspirasi.isi_aspirasi,
     aspirasi.status,
@@ -25,13 +25,14 @@ $query = "SELECT
 FROM aspirasi
 LEFT JOIN sarana ON aspirasi.id_sarana = sarana.id_sarana
 LEFT JOIN kategori_laporan ON aspirasi.id_kategori_laporan = kategori_laporan.id_kategori_laporan
-WHERE aspirasi.nis = '$nis'
-ORDER BY aspirasi.id_aspirasi DESC";
-
-$result = mysqli_query($conn, $query);
+WHERE aspirasi.nis = ?
+ORDER BY aspirasi.id_aspirasi DESC");
+$stmt->bind_param("s", $nis);
+$stmt->execute();
+$result = $stmt->get_result();
 
 if (!$result) {
-    die("Query error: " . mysqli_error($conn));
+    die("Terjadi kesalahan pada query");
 }
 ?>
 

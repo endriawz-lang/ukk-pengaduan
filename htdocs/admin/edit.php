@@ -1,27 +1,34 @@
 <?php
+include '../config/session_config.php';
 include '../config/koneksi.php';
 
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['admin_role'])) {
+    header("Location: login_admin.php");
+    exit();
+}
+
 if(isset($_POST['edit'])){  
-    $id = $_POST['id'];
-    $kategori = $_POST['kategori'];
-    $status = $_GET['status'];
+    $id = intval($_POST['id']);
+    $kategori = $_POST['kategori'] ?? '';
 
+    if (empty($kategori)) {
+        header("Location: index.php?page=prasarana&status=edit_gagal");
+        exit();
+    }
 
-    $update = mysqli_query($conn, "UPDATE kategori_prasarana 
-        SET kategori='$kategori'
-        WHERE id_kategori_prasarana='$id'");
+    $stmt = $conn->prepare("UPDATE kategori_prasarana SET kategori = ? WHERE id_kategori_prasarana = ?");
+    $stmt->bind_param("si", $kategori, $id);
 
-    if($update){
-        // Redirect dengan parameter status
+    if($stmt->execute()){
         header("Location: index.php?page=prasarana&status=edit_sukses");
         exit();
     } else {
         header("Location: index.php?page=prasarana&status=edit_gagal");
         exit();
     }
+    $stmt->close();
 } else {
-    // Jika akses langsung tanpa submit
-    header("Location: data_sarana.php");
+    header("Location: index.php?page=prasarana");
     exit();
 }
 ?>

@@ -1,11 +1,11 @@
 <?php
-session_start();
+include '../config/session_config.php';
 require_once('../config/koneksi.php');
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-echo "MASUK INDEX<br>";
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['admin_role'])) {
+    header("Location: login_admin.php");
+    exit();
+}
 ?>
 
 
@@ -193,12 +193,7 @@ echo "MASUK INDEX<br>";
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
     <script>
-    < script src = "assets/demo/chart-bar-demo.js" >
-    </script>
 
-    document.querySelector('#navbarDropdown').addEventListener('click', function() {
-    console.log('CLICKED');
-    });
     </script>
     <script src="../js/datatables-simple-demo.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"

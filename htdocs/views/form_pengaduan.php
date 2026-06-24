@@ -1,6 +1,5 @@
 <?php
-$conn = new mysqli("sql100.infinityfree.com", "if0_41775254", "uQMsJXPy6ZROWwC", "if0_41775254_db_pengaduan");
-if ($conn->connect_error) die("Koneksi gagal");
+include __DIR__ . '/../config/koneksi.php';
 
 // Pesan notifikasi
 $pesan = "";
