@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Stop Bullying</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">&#9829;</div>
+        StopBullying
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+        <li><a href="quiz.html" class="nav-link active">Quiz</a></li>
+        <li><a href="cerita.html" class="nav-link">Cerita</a></li>
+        <li><a href="bantuan.html" class="nav-link">Bantuan</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+        <li class="nav-cta"><a href="kontak.html" class="btn btn-primary">Hubungi Kami</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span>/</span>
+      <span>Quiz</span>
+    </div>
+    <h1>Quiz Anti Bullying</h1>
+    <p>Uji pemahamanmu tentang bullying dan cara mengatasinya.</p>
+  </section>
+
+  <!-- Quiz Section -->
+  <section class="section">
+    <div class="container">
+      <div class="quiz-container">
+
+        <!-- Quiz Intro -->
+        <div id="quizIntro" class="quiz-card quiz-intro">
+          <div class="card-icon" style="margin:0 auto 24px;font-size:48px;width:80px;height:80px;">&#128221;</div>
+          <h2 style="margin-bottom:16px;">Siap Menguji Pemahamanmu?</h2>
+          <p>Quiz ini terdiri dari 10 pertanyaan pilihan ganda tentang bullying. Jawab semua pertanyaan untuk melihat hasilmu.</p>
+          <button class="btn btn-primary btn-lg" id="startQuiz">Mulai Quiz</button>
+        </div>
+
+        <!-- Quiz Questions (hidden initially) -->
+        <div id="quizContent" style="display:none;">
+          <div class="quiz-progress">
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="progressFill"></div>
+            </div>
+            <div class="quiz-progress-text">Pertanyaan <span id="currentQ">1</span> dari <span id="totalQ">10</span></div>
+          </div>
+
+          <div class="quiz-card">
+            <h3 class="quiz-question" id="questionText"></h3>
+            <div class="quiz-options" id="optionsContainer"></div>
+            <div class="quiz-nav">
+              <button class="btn btn-outline" id="prevBtn" disabled>Sebelumnya</button>
+              <button class="btn btn-primary" id="nextBtn">Selanjutnya</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <div class="brand-icon" style="width:32px;height:32px;font-size:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;">&#9829;</div>
+            StopBullying
+          </div>
+          <p class="footer-desc">Website edukasi anti bullying yang bertujuan untuk meningkatkan kesadaran dan memberikan dukungan bagi korban perundungan.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">&#119315;</a>
+            <a href="#" aria-label="Twitter">&#120143;</a>
+            <a href="#" aria-label="Instagram">&#120138;</a>
+            <a href="#" aria-label="YouTube">&#120152;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="cerita.html">Cerita</a>
+        </div>
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <a href="bantuan.html">Pusat Bantuan</a>
+          <a href="faq.html">FAQ</a>
+          <a href="kontak.html">Hubungi Kami</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <a href="mailto:info@stopbullying.id">info@stopbullying.id</a>
+          <a href="tel:119">Hotline: 119</a>
+          <a href="#">Jakarta, Indonesia</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 StopBullying. Semua hak dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
