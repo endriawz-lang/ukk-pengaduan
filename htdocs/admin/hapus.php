@@ -1,23 +1,28 @@
 <?php
+include '../config/session_config.php';
 include '../config/koneksi.php';
 
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['admin_role'])) {
+    header("Location: login_admin.php");
+    exit();
+}
+
 if(isset($_POST['hapus'])){
-    $id = $_POST['id'];
+    $id = intval($_POST['id']);
 
-    $hapus = mysqli_query($conn, "DELETE FROM kategori_prasarana 
-        WHERE id_kategori_prasarana='$id'");
+    $stmt = $conn->prepare("DELETE FROM kategori_prasarana WHERE id_kategori_prasarana = ?");
+    $stmt->bind_param("i", $id);
 
-    if($hapus){
-        // Redirect dengan parameter status
+    if($stmt->execute()){
         header("Location: index.php?page=sarana&status=hapus_sukses");
         exit();
     } else {
         header("Location: index.php?page=sarana&status=hapus_gagal");
         exit();
     }
+    $stmt->close();
 } else {
-    // Jika akses langsung tanpa submit
-    header("Location: data_sarana.php");
+    header("Location: index.php?page=prasarana");
     exit();
 }
 ?>

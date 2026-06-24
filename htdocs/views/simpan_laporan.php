@@ -1,7 +1,11 @@
 <?php
 session_start();
 include '../config/koneksi.php';
-if ($conn->connect_error) die("Koneksi gagal");
+
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['nis'])) {
+    header("Location: ../login.php");
+    exit();
+}
 
 $nis = $_POST['nis'] ?? '';
 $isi_aspirasi = trim($_POST['isi_aspirasi'] ?? '');
@@ -44,7 +48,7 @@ $foto_nama = null;
 if (isset($_FILES['foto']) && $_FILES['foto']['error'] == 0) {
     $root_path = dirname(__DIR__);
     $target_dir = $root_path . '/uploads/';
-    if (!file_exists($target_dir)) mkdir($target_dir, 0777, true);
+    if (!file_exists($target_dir)) mkdir($target_dir, 0755, true);
     $ext = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
     if (!in_array($ext, ['jpg','jpeg','png','gif'])) {
         header("Location: form_pengaduan.php?status=invalid_type");
@@ -134,13 +138,8 @@ if ($stmt->execute()) {
 
     header("Location: beranda.php?page=buat_laporan&status=success");
 } else {
-    header("Location: form_pengaduan.php?status=db_error&msg=" . urlencode($stmt->error));
-}
-
-$stmt = $conn->prepare($query);
-
-if (!$stmt) {
-    die("Prepare failed: " . $conn->error);
+    error_log("DB error in simpan_laporan: " . $stmt->error);
+    header("Location: form_pengaduan.php?status=db_error");
 }
 
 $stmt->close();

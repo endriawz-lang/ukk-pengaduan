@@ -1,7 +1,4 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 include '../cek_auth.php';  
 include '../config/koneksi.php';
 
@@ -19,9 +16,11 @@ if(!isset($_SESSION['nis'])) {
 
 // Ambil data siswa yang sedang login
 $nis = $_SESSION['nis'];
-$query_siswa = "SELECT nis, nama, kelas, username, password FROM siswa WHERE nis = '$nis'";
-$result_siswa = mysqli_query($conn, $query_siswa);
-$data_siswa = mysqli_fetch_assoc($result_siswa);
+$stmt_siswa = $conn->prepare("SELECT nis, nama, kelas, username FROM siswa WHERE nis = ?");
+$stmt_siswa->bind_param("s", $nis);
+$stmt_siswa->execute();
+$data_siswa = $stmt_siswa->get_result()->fetch_assoc();
+$stmt_siswa->close();
 ?>
 
 <!DOCTYPE html>

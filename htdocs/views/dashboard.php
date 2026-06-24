@@ -1,17 +1,6 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 include '../config/koneksi.php';
 if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
-    header("Location: ../login.php");
-    exit();
-}
-
-error_reporting(E_ALL);
-ini_set('display_errors', 1); // Bisa dihapus setelah debugging selesai
-
-// Cegah akses jika belum login
-if (!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
     header("Location: ../login.php");
     exit();
 }
@@ -20,8 +9,10 @@ $nis = $_SESSION['nis'];
 $nama = $_SESSION['nama'];
 
 // Hitung jumlah laporan berdasarkan status
-$queryStatus = "SELECT status, COUNT(*) as total FROM aspirasi WHERE nis = '$nis' GROUP BY status";
-$statusResult = mysqli_query($conn, $queryStatus);
+$stmtStatus = $conn->prepare("SELECT status, COUNT(*) as total FROM aspirasi WHERE nis = ? GROUP BY status");
+$stmtStatus->bind_param("s", $nis);
+$stmtStatus->execute();
+$statusResult = $stmtStatus->get_result();
 $counts = ['menunggu'=>0, 'proses'=>0, 'selesai'=>0];
 while($row = mysqli_fetch_assoc($statusResult)){
     if($row['status'] == 'Menunggu') $counts['menunggu'] = $row['total'];
@@ -30,7 +21,7 @@ while($row = mysqli_fetch_assoc($statusResult)){
 }
 
 // Ambil data histori laporan (join dengan sarana)
-$queryHistori = "SELECT 
+$stmtHistori = $conn->prepare("SELECT 
     a.id_aspirasi,
     a.tanggal_aspirasi,
     a.isi_aspirasi,
@@ -41,12 +32,14 @@ $queryHistori = "SELECT
     s.jenis_sarana
     FROM aspirasi a
     LEFT JOIN sarana s ON a.id_sarana = s.id_sarana
-    WHERE a.nis = '$nis'
+    WHERE a.nis = ?
     ORDER BY a.tanggal_aspirasi DESC
-    LIMIT 20";  // <-- batasi 20 laporan terbaru
-$historiResult = mysqli_query($conn, $queryHistori);
+    LIMIT 20");
+$stmtHistori->bind_param("s", $nis);
+$stmtHistori->execute();
+$historiResult = $stmtHistori->get_result();
 if (!$historiResult) {
-    die("Query error (histori): " . mysqli_error($conn));
+    die("Terjadi kesalahan pada query");
 }
 ?>
 

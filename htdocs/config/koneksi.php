@@ -1,11 +1,8 @@
 <?php
-  //error_reporting(E_ALL);
-  //ini_set('display_errors', 1);
-
-  $host = 'sql100.infinityfree.com';
-  $username = 'if0_41775254';
-  $password = 'uQMsJXPy6ZROWwC';
-  $dbname = 'if0_41775254_db_pengaduan';
+  $host = getenv('DB_HOST') ?: 'localhost';
+  $username = getenv('DB_USERNAME') ?: 'root';
+  $password = getenv('DB_PASSWORD') ?: '';
+  $dbname = getenv('DB_NAME') ?: 'db_pengaduan';
 
   // buat koneksi
   $conn = new mysqli($host, $username, $password, $dbname);

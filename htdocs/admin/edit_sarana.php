@@ -1,7 +1,11 @@
 <?php
-session_start();
+include '../config/session_config.php';
 require_once('../config/koneksi.php');
 
+if (!isset($_SESSION['status']) || $_SESSION['status'] !== 'login' || !isset($_SESSION['admin_role'])) {
+    header("Location: login_admin.php");
+    exit();
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     
@@ -11,33 +15,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     $jumlah_berat = intval($_POST['jumlah_rusak_berat']);
     
     // Ambil id_kategori_prasarana dari database untuk redirect
-    $sqlGetKategori = "SELECT id_kategori_prasarana FROM sarana WHERE id_sarana = $id_sarana";
-    $result = mysqli_query($conn, $sqlGetKategori);
-    $data = mysqli_fetch_assoc($result);
+    $stmt = $conn->prepare("SELECT id_kategori_prasarana FROM sarana WHERE id_sarana = ?");
+    $stmt->bind_param("i", $id_sarana);
+    $stmt->execute();
+    $data = $stmt->get_result()->fetch_assoc();
     $id_kategori = $data['id_kategori_prasarana'];
+    $stmt->close();
     
-    // Validasi
-    if ($id_sarana <= 0 || $jumlah_baik < 0 || $jumlah_ringan < 0 || $jumlah_berat < 0 ) {
+    if ($id_sarana <= 0 || $jumlah_baik < 0 || $jumlah_ringan < 0 || $jumlah_berat < 0) {
         $_SESSION['error'] = 'Data tidak lengkap';
         redirectBack($id_kategori);
         exit;
     }
     
-    // Update database
-    $sql = "UPDATE sarana SET jumlah_baik = $jumlah_baik, 
-    jumlah_rusak_ringan = $jumlah_ringan, 
-    jumlah_rusak_berat = $jumlah_berat
-    WHERE id_sarana = $id_sarana";
-    
-if (!$sql) {
-    die("Query gagal dibuat");
-}
+    $stmt = $conn->prepare("UPDATE sarana SET jumlah_baik = ?, jumlah_rusak_ringan = ?, jumlah_rusak_berat = ? WHERE id_sarana = ?");
+    $stmt->bind_param("iiii", $jumlah_baik, $jumlah_ringan, $jumlah_berat, $id_sarana);
 
-    if (mysqli_query($conn, $sql)) {
+    if ($stmt->execute()) {
         $_SESSION['success'] = 'Sarana berhasil diupdate';
     } else {
-        $_SESSION['error'] = 'Error: ' . mysqli_error($conn);
+        $_SESSION['error'] = 'Gagal mengupdate sarana';
     }
+    $stmt->close();
     
     redirectBack($id_kategori);
 }
@@ -52,7 +51,7 @@ function redirectBack($id_kategori) {
     ];
     
     $page = isset($pageMap[$id_kategori]) ? $pageMap[$id_kategori] : 'sarana_kelas';
-    header("Location: /pengaduan-sarana/admin/index.php?page=$page");
+    header("Location: index.php?page=$page");
     exit;
 }
 ?>

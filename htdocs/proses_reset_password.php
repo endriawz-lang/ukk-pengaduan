@@ -8,26 +8,30 @@ if (!isset($_SESSION['reset_user'])) {
 }
 
 $username = $_SESSION['reset_user'];
-$password = $_POST['password'];
-$confirm  = $_POST['confirm'];
+$password = $_POST['password'] ?? '';
+$confirm  = $_POST['confirm'] ?? '';
 
-// validasi
+if (empty($password)) {
+    $_SESSION['error'] = "Password tidak boleh kosong!";
+    header("Location: reset_password.php");
+    exit;
+}
+
 if ($password !== $confirm) {
     $_SESSION['error'] = "Password tidak sama!";
     header("Location: reset_password.php");
     exit;
 }
 
-// hash
 $hash = password_hash($password, PASSWORD_DEFAULT);
 
-// update
-mysqli_query($conn, "UPDATE siswa SET password='$hash' WHERE username='$username'");
+$stmt = $conn->prepare("UPDATE siswa SET password = ? WHERE username = ?");
+$stmt->bind_param("ss", $hash, $username);
+$stmt->execute();
+$stmt->close();
 
-// hapus session
 unset($_SESSION['reset_user']);
 
-// redirect pake session 
 $_SESSION['success'] = "Password berhasil diubah!";
 header("Location: login.php");
 exit;

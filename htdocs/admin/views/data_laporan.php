@@ -16,27 +16,36 @@ $filter_type = $_GET['filter_type'] ?? 'all';
 $filter_value = $_GET['filter_value'] ?? '';
 
 // ============================================================
-// Bangun query WHERE berdasarkan filter
+// Bangun query WHERE berdasarkan filter (prepared statements)
 // ============================================================
 $where_clause = "";
+$bind_type = "";
+$bind_value = null;
+
+$allowed_filters = ['tanggal', 'bulan', 'siswa', 'kategori', 'all'];
+if (!in_array($filter_type, $allowed_filters)) {
+    $filter_type = 'all';
+}
 
 if ($filter_type == 'tanggal' && !empty($filter_value)) {
-    $where_clause = "WHERE DATE(aspirasi.tanggal_aspirasi) = '" . mysqli_real_escape_string($conn, $filter_value) . "'";
+    $where_clause = "WHERE DATE(aspirasi.tanggal_aspirasi) = ?";
+    $bind_type = "s";
+    $bind_value = $filter_value;
 } 
 elseif ($filter_type == 'bulan' && !empty($filter_value)) {
-    // format filter_value: YYYY-MM (contoh 2025-03)
-    $where_clause = "WHERE DATE_FORMAT(aspirasi.tanggal_aspirasi, '%Y-%m') = '" . mysqli_real_escape_string($conn, $filter_value) . "'";
+    $where_clause = "WHERE DATE_FORMAT(aspirasi.tanggal_aspirasi, '%Y-%m') = ?";
+    $bind_type = "s";
+    $bind_value = $filter_value;
 }
 elseif ($filter_type == 'siswa' && !empty($filter_value)) {
-    // filter_value adalah NIS
-    $where_clause = "WHERE aspirasi.nis = '" . mysqli_real_escape_string($conn, $filter_value) . "'";
+    $where_clause = "WHERE aspirasi.nis = ?";
+    $bind_type = "s";
+    $bind_value = $filter_value;
 }
 elseif ($filter_type == 'kategori' && !empty($filter_value)) {
-    // filter_value adalah id_kategori_prasarana
-    $where_clause = "WHERE kategori_prasarana.id_kategori_prasarana = '" . mysqli_real_escape_string($conn, $filter_value) . "'";
-}
-else {
-    $where_clause = ""; // all
+    $where_clause = "WHERE kategori_prasarana.id_kategori_prasarana = ?";
+    $bind_type = "i";
+    $bind_value = intval($filter_value);
 }
 
 // ============================================================
@@ -65,9 +74,15 @@ ORDER BY
         ELSE 4
     END,
     aspirasi.tanggal_aspirasi ASC";
-$query = mysqli_query($conn, $sql);
+
+$stmt_laporan = $conn->prepare($sql);
+if ($bind_value !== null) {
+    $stmt_laporan->bind_param($bind_type, $bind_value);
+}
+$stmt_laporan->execute();
+$query = $stmt_laporan->get_result();
 if(!$query){
-    die("Query error: " . mysqli_error($conn));
+    die("Terjadi kesalahan pada query");
 }
 
 // ============================================================
